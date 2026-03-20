@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package timeseries;
+
+import "google/protobuf/timestamp.proto";
+
+// The timeseries service definition
+service Timeseries {
+  // Persists a timeseries
+  rpc PersistTimeseries (PersistTimeseriesRequest) returns (PersistTimeseriesResponse);
+  
+  // Reads a timeseries
+  rpc ReadTimeseries (ReadTimeseriesRequest) returns (ReadTimeseriesResponse);
+}
+
+// Request to persist a timeseries
+message PersistTimeseriesRequest {
+  string name = 1;
+  repeated DataPoint data_points = 2;
+}
+
+// Response for persisting a timeseries
+message PersistTimeseriesResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Request to read a timeseries
+message ReadTimeseriesRequest {
+  string name = 1;
+}
+
+// Response containing the timeseries data
+message ReadTimeseriesResponse {
+  string name = 1;
+  repeated DataPoint data_points = 2;
+}
+
+// A single data point in a timeseries
+message DataPoint {
+  Value value = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  int32 quality = 3;
+}
+
+// The value of a data point
+message Value {
+  optional double numeric_value = 1;
+  optional int64 discrete_value = 2;
+  optional string text_value = 3;
+}

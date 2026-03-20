@@ -1,0 +1,14 @@
+[package]
+name = "client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tonic = { workspace = true }
+prost = { workspace = true }
+tokio = { workspace = true }
+prost-types = "0.12"
+chrono = "0.4"
+
+[build-dependencies]
+tonic-build = { workspace = true }
